@@ -6,9 +6,10 @@
         <Description>CDP4ServicesDal Dal Plugin</Description>
         <PackageId>CDP4ServicesDal-CE</PackageId>
         <PackageReleaseNotes>
-            - [Update] CDP4JsonSerializer to version 30.3.0
-            - [Update] CDP4Dal to version 30.3.0
-            - [Update] CDP4MessagePackSerializer to version 30.3.0
+            - [Update] System.IdentityModel.Tokens.Jwt to version 8.25.0
+            - [Update] CDP4JsonSerializer to version 30.3.1
+            - [Update] CDP4Dal to version 30.3.1
+            - [Update] CDP4MessagePackSerializer to version 30.3.1
         </PackageReleaseNotes>
     </PropertyGroup>
 

@@ -7,7 +7,8 @@
         <PackageId>CDP4MessagePackSerializer-CE</PackageId>
         <PackageTags>CDP COMET ECSS-E-TM-10-25 MessagePack MBSE</PackageTags>
         <PackageReleaseNotes>
-            - [Update] CDP4Common to version 30.3.0
+            - [Update] System.IO.Pipelines to version 10.0.16
+            - [Update] CDP4Common to version 30.3.1
         </PackageReleaseNotes>
     </PropertyGroup>
 
