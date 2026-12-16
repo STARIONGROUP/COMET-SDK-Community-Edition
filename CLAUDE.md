@@ -40,6 +40,7 @@ Both test variants exist to verify behavior on .NET Framework and modern .NET.
 - `Directory.Build.props` holds the settings shared by all projects. For library projects it sets the NuGet package metadata and `VersionPrefix`; for test projects (project name ends in `Tests`) it sets `IsPackable=false` and adds the common test packages (NUnit, Moq, coverlet, ...).
 - `Directory.Packages.props` sets the version of every NuGet package (Central Package Management). Add or update versions there; `PackageReference` items in `.csproj` files have no `Version` attribute.
 - A library `.csproj` only sets what is specific to it: `TargetFrameworks`, `Title`, `Description`, `PackageId`, `PackageReleaseNotes`, `PackageTags` when it differs from the default in `Directory.Build.props`, and its references.
+- **NuGetAudit**: `Directory.Build.props` makes `dotnet restore` fail on high and critical vulnerabilities (NU1903/NU1904) in any package, transitive included, locally too. Fix one by overriding the transitive package: its version goes in the "overrides of vulnerable or outdated transitive dependencies" group of `Directory.Packages.props`, its `PackageReference` in the "override transitive vulnerable dependency" ItemGroup of the project that brings it in, for every target framework that resolves the vulnerable version. See `SECURITY.md`.
 
 ## Architecture
 
