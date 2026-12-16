@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # NuGet: no version update pull requests, dependencies are updated in batches by hand (see
+  # Directory.Packages.props). Dependabot security updates still open a pull request for a package with a
+  # known vulnerability; those are not limited by open-pull-requests-limit.
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    versioning-strategy: "widen"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+
+  # GitHub Actions: the actions are pinned to a commit SHA; one grouped pull request a week updates the
+  # SHAs and their version comments.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore"
+      include: "scope"

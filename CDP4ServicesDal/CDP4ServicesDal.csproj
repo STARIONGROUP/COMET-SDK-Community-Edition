@@ -35,4 +35,8 @@
         <PackageReference Include="System.Net.Http" />
     </ItemGroup>
 
+    <ItemGroup Label="override transitive vulnerable dependency">
+        <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    </ItemGroup>
+
 </Project>
