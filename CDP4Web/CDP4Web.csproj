@@ -5,7 +5,8 @@
         <Description>CDP4Web Dedicated Sdk for CDPServicesDal</Description>
         <PackageId>CDP4Web-CE</PackageId>
         <PackageReleaseNotes>
-            - [Update] CDP4ServicesDal to version 30.3.1
+            - [Fix] Microsoft.Bcl.Cryptography 10.0.16 instead of the vulnerable 10.0.2 (GHSA-jhxf-6qff-p2jg) on netstandard2.0, through the override in CDP4ServicesDal; fixes #394
+            - [Update] CDP4ServicesDal to version 30.3.2
         </PackageReleaseNotes>
     </PropertyGroup>
 
