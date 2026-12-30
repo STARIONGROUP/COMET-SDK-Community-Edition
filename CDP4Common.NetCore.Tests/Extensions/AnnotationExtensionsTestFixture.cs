@@ -365,6 +365,42 @@ namespace CDP4Common.Tests.Extensions
         }
 
         [Test]
+        public void VerifySuggestAnnotationShortNameForAThingThatIsNotADefinedThing()
+        {
+            var book = new Book(Guid.NewGuid(), this.cache, this.uri) { ShortName = "BK1" };
+            this.model.Book.Add(book);
+
+            var possibleFiniteState = new PossibleFiniteState(Guid.NewGuid(), this.cache, this.uri) { ShortName = "ON" };
+            var possibleFiniteStateList = new PossibleFiniteStateList(Guid.NewGuid(), this.cache, this.uri) { ShortName = "MODE" };
+            possibleFiniteStateList.PossibleState.Add(possibleFiniteState);
+            this.iteration.PossibleFiniteStateList.Add(possibleFiniteStateList);
+
+            // the short-names of these two are derived from the possible state and the possible state list
+            var actualFiniteState = new ActualFiniteState(Guid.NewGuid(), this.cache, this.uri);
+            actualFiniteState.PossibleState.Add(possibleFiniteState);
+            var actualFiniteStateList = new ActualFiniteStateList(Guid.NewGuid(), this.cache, this.uri);
+            actualFiniteStateList.PossibleFiniteStateList.Add(possibleFiniteStateList);
+            actualFiniteStateList.ActualState.Add(actualFiniteState);
+            this.iteration.ActualFiniteStateList.Add(actualFiniteStateList);
+
+            var bookSuggestion = book.SuggestAnnotationShortName(ClassKind.ReviewItemDiscrepancy);
+            this.model.ModellingAnnotation.Add(new ReviewItemDiscrepancy(Guid.NewGuid(), this.cache, this.uri) { ShortName = bookSuggestion });
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(bookSuggestion, Is.EqualTo("BK1-RID-001"));
+                Assert.That(book.SuggestAnnotationShortName(ClassKind.ReviewItemDiscrepancy), Is.EqualTo("BK1-RID-002"));
+                Assert.That(actualFiniteStateList.SuggestAnnotationShortName(ClassKind.ReviewItemDiscrepancy), Is.EqualTo("MODE-RID-001"));
+                Assert.That(actualFiniteState.SuggestAnnotationShortName(ClassKind.ReviewItemDiscrepancy), Is.EqualTo("ON-RID-001"));
+                Assert.That(this.model.ModellingAnnotation.Single().SuggestAnnotationShortName(ClassKind.ActionItem), Is.EqualTo("BK1-RID-001-AI-001"));
+
+                // the short-name of a state cannot be derived without its list
+                Assert.That(new ActualFiniteState(Guid.NewGuid(), this.cache, this.uri).SuggestAnnotationShortName(ClassKind.ReviewItemDiscrepancy), Is.EqualTo("RID-001"));
+                Assert.That(new Parameter(Guid.NewGuid(), this.cache, this.uri).SuggestAnnotationShortName(ClassKind.ReviewItemDiscrepancy), Is.EqualTo("RID-001"));
+            });
+        }
+
+        [Test]
         public void VerifyDescribeIndicatorAndDescribeSummary()
         {
             var closed = new ReviewItemDiscrepancy { ShortName = "RID1", Status = AnnotationStatusKind.CLOSED };

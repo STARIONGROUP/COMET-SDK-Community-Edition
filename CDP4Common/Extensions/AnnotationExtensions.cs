@@ -63,6 +63,8 @@ namespace CDP4Common.Extensions
         /// An annotation does not state the <see cref="Iteration"/> of the thing it refers to, so it is matched on the Iid, which a thing keeps in the
         /// next iteration. Annotations from earlier iterations are therefore included. For a frozen iteration and the things in it, the annotations
         /// that are created after the freeze are left out.
+        /// The <see cref="GenericAnnotation.CreatedOn"/> of an annotation is compared with the <see cref="CDP4Common.SiteDirectoryData.IterationSetup.FrozenOn"/>
+        /// of the iteration, so both must be in UTC.
         /// Every call goes through all annotations in the model. Use the overload that takes multiple things to query more than a few.
         /// </remarks>
         public static IReadOnlyList<EngineeringModelDataAnnotation> QueryAnnotations(this Thing thing)
@@ -187,13 +189,13 @@ namespace CDP4Common.Extensions
         /// <param name="thing">The <see cref="Thing"/> to annotate</param>
         /// <param name="classKind">The <see cref="ClassKind"/> of the new annotation</param>
         /// <returns>
-        /// The first short-name of the form THING-KIND-nnn that is free in the model, such as "REQ1-RID-001"; the first part is left out for a thing that is not a <see cref="DefinedThing"/> with a short-name
+        /// The first short-name of the form THING-KIND-nnn that is free in the model, such as "REQ1-RID-001"; the first part is left out for a thing without a short-name
         /// </returns>
         /// <exception cref="ArgumentException">Thrown when <paramref name="classKind"/> is not a concrete <see cref="EngineeringModelDataAnnotation"/></exception>
         public static string SuggestAnnotationShortName(this Thing thing, ClassKind classKind)
         {
             var acronym = classKind.QueryAnnotationAcronym();
-            var thingShortName = (thing as DefinedThing)?.ShortName;
+            var thingShortName = QueryThingShortName(thing);
             var prefix = string.IsNullOrWhiteSpace(thingShortName) ? acronym : $"{thingShortName}-{acronym}";
 
             var usedShortNames = new HashSet<string>(QueryAllAnnotations(QueryEngineeringModel(thing))
@@ -315,6 +317,16 @@ namespace CDP4Common.Extensions
             return AnnotationKinds.TryGetValue(classKind, out var annotationKind)
                 ? annotationKind
                 : throw new ArgumentException($"{classKind} is not a concrete EngineeringModelDataAnnotation", nameof(classKind));
+        }
+
+        /// <summary>
+        /// Queries the short-name of a <see cref="Thing"/>
+        /// </summary>
+        /// <param name="thing">The <see cref="Thing"/></param>
+        /// <returns>The short-name, or null when there is none</returns>
+        private static string QueryThingShortName(Thing thing)
+        {
+            return thing is ActualFiniteState { Container: null } ? null : (thing as IShortNamedThing)?.ShortName;
         }
 
         /// <summary>
