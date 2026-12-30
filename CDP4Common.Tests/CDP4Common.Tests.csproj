@@ -87,6 +87,9 @@
       <Compile Include="..\CDP4Common.NetCore.Tests\ExpressionNumber.cs">
         <Link>ExpressionNumber.cs</Link>
       </Compile>
+      <Compile Include="..\CDP4Common.NetCore.Tests\Extensions\AnnotationExtensionsTestFixture.cs">
+        <Link>Extensions\AnnotationExtensionsTestFixture.cs</Link>
+      </Compile>
       <Compile Include="..\CDP4Common.NetCore.Tests\Extensions\BooleanExpressionExtensionsTestFixture.cs">
         <Link>Extensions\BooleanExpressionExtensionsTestFixture.cs</Link>
       </Compile>
